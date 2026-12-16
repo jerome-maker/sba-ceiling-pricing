@@ -1,6 +1,6 @@
 # Pricing at the Ceiling — replication code
 
-Code for "Pricing at the Ceiling: Loan Prices, a Binding Rate Cap and What a Loan Guarantor Does Not Record".
+Code for "Pricing at the Ceiling: Loan Prices, a Binding Rate Cap and What Public Loan Records Leave Out".
 
 ## Data (not redistributed here; all public)
 
@@ -13,29 +13,27 @@ Code for "Pricing at the Ceiling: Loan Prices, a Binding Rate Cap and What a Loa
 
 SBA replaces its FOIA files every quarter. Later releases update loan statuses, so results from a later release will differ slightly. The fingerprints identify the release used in the paper (as of 30 June 2026).
 
-FDIC total assets are downloaded at run time from the FDIC BankFind API by `28_paperB_extensions.py`.
+FDIC total assets are downloaded at run time from the FDIC BankFind API (and cached locally as `fdic_assets_2008_2018.parquet`).
 
 Place the data in `~/sba_data`, or set the environment variable `SBA_DIR`.
 
 ## Environment
 
-Python 3.11; pandas 3.0, numpy 2.4, scikit-learn 1.9, xgboost 3.0.5.
+Python 3.11; pandas 2.2+, numpy, scipy, scikit-learn, xgboost, matplotlib.
 
 ## Order of execution
 
 | Script | Produces |
 |---|---|
 | `00_fetch_sba.sh all` | Downloads the SBA files |
-| `07_residual_spread.py` | Loan-level sample and residual spread (Online Appendix A.1) |
-| `08_bootstrap_and_decile.py` | Online Appendix Tables A1–A2 |
-| `09_rate_cap.py` | Ceilings, `at_cap`, Section 2.2 |
-| `10_cap_informativeness.py` | Tables 1–2 |
-| `28_paperB_extensions.py` | Tables 3 and 5, Online Appendix Table A3, placebo (Section 5.4) |
-| `32_paperB_more_robustness.py` | Table 6 (ceiling definitions and lender interactions) |
-| `35_paperB_review_round1.py` | Table 4 Panel A, Table 6 (payment-relief and horizon rows), Sections 2.2, 3.1 and 5.6 |
-| `36_paperB_rate_gradient.py` | Table 4 Panel B |
+| `07_residual_spread.py` | Exploratory loan-level sample construction |
+| `09_rate_cap.py` | Ceilings, `at_cap`, practical ceiling definition |
+| `38_paperB_round3_clean.py` | All main-text tables (Tables 1–6, excluding post-origination `TermInMonths`), PPML robustness, maturity-updating diagnostic (Table A4), and leakage-free Online Appendix (Tables A1–A3) |
+| `39_paperB_figures.py` | Figure 1 (spread distribution and within-lender-year default gradient) |
 
-Comments in the scripts are in Chinese.
+Earlier exploratory and round-1/round-2 scripts (`08_bootstrap_and_decile.py`, `10_cap_informativeness.py`, `28_paperB_extensions.py`, `32_paperB_more_robustness.py`, `35_paperB_review_round1.py`, `36_paperB_rate_gradient.py`, `37_paperB_M3_size_within_cap.py`) are retained in `scripts/` for provenance; `38_paperB_round3_clean.py` supersedes them for all published tables after removing post-origination `TermInMonths` and product-proxy variables.
+
+Comments in earlier scripts are in Chinese; `38_paperB_round3_clean.py` and `39_paperB_figures.py` are documented in English.
 
 ## Licence
 
